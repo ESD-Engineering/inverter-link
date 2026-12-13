@@ -22,11 +22,10 @@
 
 module crc_generator_datapath(
     input wire [7:0] data_in, // byte del dato in ingresso al registro. 
-    input wire [15:0] crc_data, // crc che viene dalla risposta dell'inverter.
     input wire [1:0] sel_protocol, // segnale che viene da un controllo in risposta a un accesso in memoria, probabilmente id di un protocollo (dobbiamo trovare una codifica adeguata)
     input wire reg_count_is_2, // segnale che viene da qualche memoria, (tabella dei dispositiv) è legato al modbus e a quanti registri occupa la grandezza.  
     input wire clk, rst, en_save_crc, en_save_data, clear, en_shift, en_xor, finish, en_8, en_len, 
-    output wire hit8, hit_len, crc_ok, 
+    output wire hit8, hit_len,
     output wire [15:0] crc_out // crc in uscita che viene generato se ci serve
     );
     
@@ -59,8 +58,6 @@ module crc_generator_datapath(
     assign invert_out = sel_protocol[1] == 1'b1 ? 1'b1 : 1'b0;  
     check_and_shift DUT_CHECK_AND_SHIFT (.crc_in(xor_result), .poly(poly), .en_shift(en_shift), .finish(finish), .invert_out(invert_out), .valid(valid), .crc_out(crc_out), .crc_reg(crc_reg));
     
-    // Assegnamo il segnale crc_ok. 
-    assign crc_ok = (valid == 1'b1 && crc_out == crc_data) ? 1'b1 : 1'b0; 
     
     // Istanziamo anche i contatori che servono effettivamente solo per la temporizzazione della macchina a stati. 
     counter_max #(.count_max(8)) count_8 (.clk(clk), .rst(rst), .en(en_8), .hit(hit8));

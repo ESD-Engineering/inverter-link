@@ -4,7 +4,7 @@ module crc_generator_top_tb;
 
     reg clk, rst, start, reg_count_is_2; 
     reg [7:0] data_in; 
-    reg [15:0] crc_data;
+    reg [15:0] crc_data; 
     reg [1:0] sel_protocol; 
 
     wire crc_ok; 
@@ -14,11 +14,9 @@ module crc_generator_top_tb;
         .clk            (clk), 
         .rst            (rst), 
         .start          (start), 
-        .data_in        (data_in), 
-        .crc_data       (crc_data), 
+        .data_in        (data_in),  
         .sel_protocol   (sel_protocol), 
-        .reg_count_is_2 (reg_count_is_2), 
-        .crc_ok         (crc_ok), 
+        .reg_count_is_2 (reg_count_is_2),  
         .crc_out        (crc_out)
     );
 
