@@ -32,18 +32,18 @@ module crc_generator_datapath(
     // Istanziamo prima di tutto i registri.
     wire [15:0] crc_reg, crc_out_reg;
     wire [7:0] data_out_8;   
-    registro_parametrico_enable #(.n_bit(16)) crc_register (.clk(clk), .rst(rst), .E(en_save_crc), 
+    register_with_enable_and_clear #(.n_bit(16)) crc_register (.clk(clk), .rst(rst), .E(en_save_crc), 
                                                             .clear(clear), .D(crc_reg), .Q(crc_out_reg));
-    registro_parametrico_enable #(.n_bit(8)) data_register (.clk(clk), .rst(rst), .E(en_save_data), 
+    register_with_enable_and_clear #(.n_bit(8)) data_register (.clk(clk), .rst(rst), .E(en_save_data), 
                                                              .clear(clear), .D(data_in), .Q(data_out_8));
                                                              
     // L'uscita crc_out_reg entra dentro un mux 2x1 che viene abilitato dal segnale en_xor. 
     wire [15:0] xor_in;
     wire [15:0] data_out_16;  
-    mux_parametrico #(.n_bit(16)) mux (.in1(data_out_16), .in2(16'd0), .sel(en_xor), .outIn(xor_in));
+    multiplexer_2x1_with_parameter #(.n_bit(16)) mux (.in1(data_out_16), .in2(16'd0), .sel(en_xor), .outIn(xor_in));
     
     // Invece l'uscita del registro entra dentro il blocco di concatenazione. 
-    concat_data DUT_CONCAT(.data_in(data_out_8), .data_out(data_out_16));
+    double_data_lenght DUT_CONCAT(.data_in(data_out_8), .data_out(data_out_16));
     
     // Adesso dobbiamo fare l'xor tra data_out e xor_in
     wire [15:0] xor_result;
@@ -51,7 +51,7 @@ module crc_generator_datapath(
     
     // Il polinomio lo selezioniamo da sel_protocol. 
     wire [15:0] poly; 
-    mux_parametrico #(.n_bit(16)) DUT_SEL_POLY (.in1(16'h8408), .in2(16'ha001), .sel(sel_protocol[1]), .outIn(poly)); 
+    multiplexer_2x1_with_parameter #(.n_bit(16)) DUT_SEL_POLY (.in1(16'h8408), .in2(16'ha001), .sel(sel_protocol[1]), .outIn(poly)); 
     
     // Questo segnale entra dentro il blocco check_and_shift 
     wire valid, invert_out;

@@ -24,7 +24,7 @@
 // logica del flip flop con enable, quindi con strategia procedurale, 
 // e la applichiamo a segnali multibit. 
 
-module registro_parametrico_enable#(parameter n_bit = 16)(
+module register_with_enable_and_clear #(parameter n_bit = 16)(
     // Gli ingressi sono gli stessi del flip flop D classico
     // con solo un segnale di enable (E) in più. 
     input wire [(n_bit-1):0] D,  

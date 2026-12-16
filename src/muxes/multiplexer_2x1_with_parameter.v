@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module mux_parametrico #(parameter n_bit=32)(
+module multiplexer_2x1_with_parameter #(parameter n_bit=32)(
     input wire [(n_bit-1):0] in1, in2,
     input wire sel, 
     output wire [(n_bit-1):0] outIn

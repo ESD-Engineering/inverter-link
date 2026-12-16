@@ -7,13 +7,14 @@ module crc_generator_top_tb;
     reg [15:0] crc_data; 
     reg [1:0] sel_protocol; 
 
-    wire crc_ok; 
+    wire crc_ok, finish; 
     wire [15:0] crc_out; 
 
     crc_generator_top DUT_CRC_GENERATOR (
         .clk            (clk), 
         .rst            (rst), 
-        .start          (start), 
+        .start          (start),
+        .finish         (finish), 
         .data_in        (data_in),  
         .sel_protocol   (sel_protocol), 
         .reg_count_is_2 (reg_count_is_2),  
