@@ -1,24 +1,3 @@
-`timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 13.12.2026 07:57:05
-// Design Name: 
-// Module Name: crc_generator_fsm_controller
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
 // Macchina a stati del crc_generator. 
 module crc_generator_fsm_controller(
     input wire clk, rst, start, hit_8, hit_len, 
