@@ -8,7 +8,7 @@ module fsm_tx_tb_v2;
     reg tx_start;
     reg byte_ready;
     reg uart_tx_done;
-    reg frame_builded;
+    reg frame_built;
 
     // Segnali dal DUT
     wire req;
@@ -32,7 +32,7 @@ module fsm_tx_tb_v2;
         .tx_start(tx_start),
         .byte_ready(byte_ready),
         .uart_tx_done(uart_tx_done),
-        .frame_builded(frame_builded),
+        .frame_built(frame_built),
         .req(req),
         .start(start),
         .tx_done(tx_done)
@@ -44,9 +44,9 @@ module fsm_tx_tb_v2;
 
     // Monitor
     initial begin
-        $monitor("T=%0t | rst=%b | state=%b | next=%b | IN: tx_start=%b byte_ready=%b uart_done=%b frame_builded=%b | OUT: req=%b start=%b tx_done=%b",
+        $monitor("T=%0t | rst=%b | state=%b | next=%b | IN: tx_start=%b byte_ready=%b uart_done=%b frame_built=%b | OUT: req=%b start=%b tx_done=%b",
                  $time, rst, DUT.state, DUT.nxt_state,
-                 tx_start, byte_ready, uart_tx_done, frame_builded,
+                 tx_start, byte_ready, uart_tx_done, frame_built,
                  req, start, tx_done);
     end
 
@@ -57,7 +57,7 @@ module fsm_tx_tb_v2;
         tx_start = 0;
         byte_ready = 0;
         uart_tx_done = 0;
-        frame_builded = 0;
+        frame_built = 0;
 
         // TEST 1: RESET INIZIALE
         repeat(3) @(posedge clk);
@@ -76,7 +76,7 @@ module fsm_tx_tb_v2;
         // Attesa byte
         repeat(2) @(posedge clk);
         #1 byte_ready = 1;
-        frame_builded = 1;
+        frame_built = 1;
 
         // Invio byte
         @(posedge clk);
@@ -92,7 +92,7 @@ module fsm_tx_tb_v2;
         #1 uart_tx_done = 0;
 
         @(posedge clk);
-        #1 frame_builded = 0;
+        #1 frame_built = 0;
 
         // Verifica completamento
         #1;
@@ -147,7 +147,7 @@ module fsm_tx_tb_v2;
         // BYTE 3 (ULTIMO)
         repeat(2) @(posedge clk);
         #1 byte_ready = 1;
-        frame_builded = 1;
+        frame_built = 1;
 
         @(posedge clk);
         #1 byte_ready = 0;
@@ -161,7 +161,7 @@ module fsm_tx_tb_v2;
         #1 uart_tx_done = 0;
 
         @(posedge clk);
-        #1 frame_builded = 0;
+        #1 frame_built = 0;
 
         // Verifica completamento
         #1;

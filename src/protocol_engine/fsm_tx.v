@@ -1,5 +1,3 @@
-`timescale 1ns / 1ps
-
 module fsm_tx(
     input wire rst, clk,            // Reset asincrono attivo alto e clock di sistema
 
@@ -7,7 +5,7 @@ module fsm_tx(
     input wire tx_start,            // Da fsm_ctrl (stato TX_ACTIVE): avvia la trasmissione del frame
     input wire byte_ready,          // Dal buffer/builder TX: il prossimo byte da inviare è valido
     input wire uart_tx_done,        // Da uart_transmitter: impulso di fine invio del singolo byte
-    input wire frame_builded,       // Indica che è stato trasmesso l'ultimo byte del frame
+    input wire frame_built,       	// Indica che è stato trasmesso l'ultimo byte del frame
 
     // Uscite
     output wire req,                // Richiede il prossimo byte al blocco che costruisce il frame / FIFO TX
@@ -30,7 +28,7 @@ module fsm_tx(
     end
     
     // Logica combinatoria di cambio stato
-    always @(state, tx_start, byte_ready, uart_tx_done, frame_builded) begin
+    always @(state, tx_start, byte_ready, uart_tx_done, frame_built) begin
         case (state)
             TX_IDLE: begin
                 if (tx_start) nxt_state = TX_PREPARE_BYTE;
@@ -52,7 +50,7 @@ module fsm_tx(
             end
             
             TX_NEXT_BYTE: begin
-                if (frame_builded) nxt_state = TX_COMPLETE;
+                if (frame_built) nxt_state = TX_COMPLETE;
                 else nxt_state = TX_PREPARE_BYTE;
             end
             
