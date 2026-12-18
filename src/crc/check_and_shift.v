@@ -1,25 +1,3 @@
-`timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 12.12.2026 19:57:15
-// Design Name: 
-// Module Name: check_and_shift
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
-
 module check_and_shift(
     input wire [15:0] crc_in, poly, // crc di cui dobbiamo controllare il bit meno significativo e fare lo shift e polinomio
     input wire en_shift, finish, invert_out, // segnali di controllo.

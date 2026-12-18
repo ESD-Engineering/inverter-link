@@ -1,25 +1,3 @@
-`timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: Mattia Cherchi
-// 
-// Create Date: 12.12.2026 20:15:03
-// Design Name: 
-// Module Name: crc_generator_datapath
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
-
 module crc_generator_datapath(
     input wire [7:0] data_in, // byte del dato in ingresso al registro. 
     input wire [1:0] sel_protocol, // segnale che viene da un controllo in risposta a un accesso in memoria, probabilmente id di un protocollo (dobbiamo trovare una codifica adeguata)
