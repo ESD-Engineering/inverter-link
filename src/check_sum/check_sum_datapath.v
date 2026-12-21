@@ -3,7 +3,7 @@ module checksum(
     input  wire       rst,
     input  wire       clear,        // Reset sincrono del calcolo (inizio frame)
     input  wire       data_valid,   // Nuovo byte valido da sommare
-    input  wire       last_word     // Arrivo dellultima parola per aggiornare checksum ed inviarlo
+    input  wire       last_word,     // Arrivo dellultima parola per aggiornare checksum ed inviarlo
     input  wire [7:0] data_in,      // Byte corrente
 
     output wire [7:0] checksum_out, // Somma accumulata modulo 256
