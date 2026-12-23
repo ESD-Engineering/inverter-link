@@ -5,7 +5,7 @@
 module elaborate_device_table_word_fsm_controller(
     input wire clk, rst, start_building, hit_message_byte, one_byte_done, 
     input wire hit_crc_or_cs, // serve a contare i cicli di clock necessari a scrivere nell FIFO i byte di crc o cs e stop.  
-    output reg write_fifo, en_address_counter, start_crc_or_cs, clear_crc_or_cs_counter, en_crc_or_cs_counter 
+    output reg write_fifo, en_address_counter, start_crc, start_cs,  clear_crc_or_cs_counter, en_crc_or_cs_counter, last_message_byte  
     );
     
     // Spiegazione degli stati: 
@@ -44,28 +44,63 @@ module elaborate_device_table_word_fsm_controller(
      // Tabella delle uscite
      always @(state, start_building, hit_message_byte, one_byte_done, hit_crc_or_cs)
         case(state)
-            IDLE: begin write_fifo = 1'b0; en_address_counter = 1'b0; start_crc_or_cs=1'b0; 
-                        en_crc_or_cs_counter=1'b0; clear_crc_or_cs_counter=1'b1;  
+            IDLE: begin 
+                        write_fifo = 1'b0; 
+                        en_address_counter = 1'b0; 
+                        start_crc=1'b0;
+                        start_cs=1'b1; 
+                        en_crc_or_cs_counter=1'b0; 
+                        clear_crc_or_cs_counter=1'b1;
+                        last_message_byte = 1'b0;   
                   end
-            BUILD_BYTE: begin write_fifo = 1'b0; en_address_counter = 1'b0; start_crc_or_cs=1'b1; 
-                              en_crc_or_cs_counter=1'b0; clear_crc_or_cs_counter=1'b1; 
+            BUILD_BYTE: begin 
+                            write_fifo = 1'b0; 
+                            en_address_counter = 1'b0; 
+                            start_crc=1'b1;
+                            start_cs=1'b0;  
+                            en_crc_or_cs_counter=1'b0; 
+                            clear_crc_or_cs_counter=1'b1; 
+                            last_message_byte = 1'b0;
                         end
-            WAIT_CRC: begin write_fifo = 1'b0; en_address_counter = 1'b0; start_crc_or_cs=1'b1; 
-                              en_crc_or_cs_counter=1'b0; clear_crc_or_cs_counter=1'b0; 
+            WAIT_CRC: begin 
+                            write_fifo = 1'b0; 
+                            en_address_counter = 1'b0; 
+                            start_crc=1'b1;
+                            start_cs=1'b0;  
+                            en_crc_or_cs_counter=1'b0; 
+                            clear_crc_or_cs_counter=1'b0; 
+                            last_message_byte = 1'b0;
                         end
             WRITE_FIFO: begin
                             write_fifo = 1'b1;
-                            start_crc_or_cs = !hit_message_byte;
+                            start_cs=!hit_message_byte; 
+                            start_crc = !hit_message_byte;
                             clear_crc_or_cs_counter = 1'b0;
                             en_address_counter = !hit_message_byte;
                             en_crc_or_cs_counter = 1'b0;
-                            
+                            last_message_byte = 1'b0;
                         end
-            WRITE_CRC: begin write_fifo=1'b1; en_address_counter=1'b0; start_crc_or_cs=1'b0; en_crc_or_cs_counter=1'b1; clear_crc_or_cs_counter = 1'b0; end
-            NEXT_MESSAGE: begin write_fifo=1'b0; en_address_counter=1'b1; start_crc_or_cs=1'b0; en_crc_or_cs_counter=1'b0; clear_crc_or_cs_counter=1'b1; end
+            WRITE_CRC: begin 
+                            write_fifo=1'b1; 
+                            en_address_counter=1'b0; 
+                            start_crc=1'b0; 
+                            start_cs=1'b0; 
+                            en_crc_or_cs_counter=1'b1; 
+                            clear_crc_or_cs_counter = 1'b0; 
+                            last_message_byte = 1'b0; 
+                        end
+            NEXT_MESSAGE: begin 
+                             write_fifo=1'b0; 
+                             en_address_counter=1'b1; 
+                             start_crc=1'b0; 
+                             start_cs=1'b1; 
+                             en_crc_or_cs_counter=1'b0; 
+                             clear_crc_or_cs_counter=1'b1;
+                             last_message_byte = 1'b1;
+                           end
             
-            default: {write_fifo, en_address_counter, start_crc_or_cs, 
-                       en_crc_or_cs_counter, clear_crc_or_cs_counter} = 5'b00000; 
+            default: {write_fifo, en_address_counter, start_crc, start_cs, 
+                       en_crc_or_cs_counter, clear_crc_or_cs_counter} = 6'b000000; 
         endcase      
         
         

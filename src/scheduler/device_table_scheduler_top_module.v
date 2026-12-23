@@ -11,7 +11,7 @@ module device_table_scheduler_top_module(
     output wire read_word, // segnale che indica che stiamo facendo una lettura, servirà sicuramente per gestire gli accessi
     output wire write_fifo, // segnale che serve per scrivere il byte in uscita nella FIFO
     output wire start_query, // deve andare verso un altro sistema
-    output wire start_crc_or_cs // verso il CRC generator o il checksum
+    output wire last_message_byte // alto quando il byte_out è l'ultimo del frame. 
     );
     
     // Istanziamo il controllo. 
@@ -30,6 +30,7 @@ module device_table_scheduler_top_module(
                                                                      .read_word(read_word), .clear_counter_addr(clear_counter_addr), 
                                                                      .start_building(start_building), 
                                                                      .all_read(all_read), .addr(addr), .write_fifo(write_fifo), 
-                                                                     .start_crc_or_cs(start_crc_or_cs), .byte_out(byte_out));
+                                                                     .byte_out(byte_out),
+                                                                     .last_message_byte(last_message_byte));
                                                                       
 endmodule

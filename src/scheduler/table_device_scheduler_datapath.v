@@ -1,9 +1,8 @@
 // Modulo che implementa il datapath dello scheduler. 
 // Questo datapath è composto da: 
-// 1) device_table -> memoria ram single port con lettura e scrittura sincrone;
-// 2) addr_counter -> contatore per tenere memoria del prossimo indirizzo che dobbiamo leggere;
-// 3) count_words -> contatore per tenere memoria del numero di parole lette;
-// 4) elaborate_word -> sistema completo di datapath e controllo che elabora una singola parola della device table.
+// 1) addr_counter -> contatore per tenere memoria del prossimo indirizzo che dobbiamo leggere;
+// 2) count_words -> contatore per tenere memoria del numero di parole lette;
+// 3) elaborate_word -> sistema completo di datapath e controllo che elabora una singola parola della device table.
 // Per i contatori in realtà ne possiamo usare anche solo uno, in quanto il numero massimo di indirizzi corrisponde
 // anche al numero massimo di parole che possiamo leggere 
 
@@ -19,8 +18,8 @@ module table_device_scheduler_datapath(
     
     // Uscite del blocco elaborate_word
     output wire write_fifo, // abilita la scrittura nella FIFO
-    output wire start_crc_or_cs, // fa iniziare il CRC. 
-    output wire [7:0] byte_out // byte del messaggio da mandare in trasmissione. 
+    output wire [7:0] byte_out, // byte del messaggio da mandare in trasmissione. 
+    output wire last_message_byte // indica che il byte_out è l'ultimo del frame. 
     );
     
     // Contatore degli indirizzi da leggere.
@@ -31,12 +30,13 @@ module table_device_scheduler_datapath(
     
     // Istanziamo il blocco elaborate_word
     wire last_word; // ci dice se la riga corrente è l'ultima.
-    wire valid_crc_or_cs;  
+    wire valid_crc_or_cs, hit_crc_or_cs;  
     elaborate_word_top ELABORATE_WORD_BLOCK (.clk(clk), .rst(rst), .start_building(start_building),
                                              .device_table_word(current_device_table_word), 
                                              .write_fifo(write_fifo), 
                                              .last_word(last_word), 
-                                             .start_crc_or_cs(start_crc_or_cs), .byte_out(byte_out));
+                                             .byte_out(byte_out), 
+                                             .last_message_byte(last_message_byte));
      
          
     // Adesso possiamo assegnare all_read in questo modo: 
