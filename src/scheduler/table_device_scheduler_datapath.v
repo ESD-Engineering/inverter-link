@@ -10,7 +10,6 @@ module table_device_scheduler_datapath(
     input wire clk, rst, // clock e reset del sistema
     input wire en_addr_counter, // abilitazione del contatore.    
     input wire [47:0] current_device_table_word, // dato da elaborare. 
-    input wire read_word, // viene dal controllo
     input wire clear_counter_addr, // pulisce il contatore. 
     input wire start_building, // deve andare verso elaborate word
     output wire all_read, // ci dice quando la memoria è stata letta tutta. 
@@ -29,8 +28,7 @@ module table_device_scheduler_datapath(
                                                                        .hit_max(hit_num_max_words));
     
     // Istanziamo il blocco elaborate_word
-    wire last_word; // ci dice se la riga corrente è l'ultima.
-    wire valid_crc_or_cs, hit_crc_or_cs;  
+    wire last_word; // ci dice se la riga corrente è l'ultima. 
     elaborate_word_top ELABORATE_WORD_BLOCK (.clk(clk), .rst(rst), .start_building(start_building),
                                              .device_table_word(current_device_table_word), 
                                              .write_fifo(write_fifo), 

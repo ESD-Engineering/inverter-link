@@ -100,7 +100,7 @@ module elaborate_device_table_word_fsm_controller(
                            end
             
             default: {write_fifo, en_address_counter, start_crc, start_cs, 
-                       en_crc_or_cs_counter, clear_crc_or_cs_counter} = 6'b000000; 
+                       en_crc_or_cs_counter, clear_crc_or_cs_counter, last_message_byte} = 7'b0000000; 
         endcase      
         
         

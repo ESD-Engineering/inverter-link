@@ -27,7 +27,7 @@ module device_table_scheduler_top_module(
     // Istanziamo il datapath. 
     table_device_scheduler_datapath TABLE_DEVICE_SCHEDULER_DATAPATH (.clk(clk), .rst(rst), .en_addr_counter(en_addr_counter), 
                                                                      .current_device_table_word(device_table_word),
-                                                                     .read_word(read_word), .clear_counter_addr(clear_counter_addr), 
+                                                                     .clear_counter_addr(clear_counter_addr), 
                                                                      .start_building(start_building), 
                                                                      .all_read(all_read), .addr(addr), .write_fifo(write_fifo), 
                                                                      .byte_out(byte_out),
