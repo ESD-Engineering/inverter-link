@@ -1,25 +1,3 @@
-`timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 11.12.2026 10:43:27
-// Design Name: 
-// Module Name: counter_max
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
-
 module counter_hit_len (
     input wire clk, rst, en, clear, reg_count_is_2, // L'ultimo segnale dipende da quanti registri modbus occupa la grandezza che stiamo leggendo. 
     input wire [1:0] sel_protocol,  
