@@ -13,7 +13,7 @@ module elaborate_word_top(
         hit_crc_or_cs,   
          clear_crc_or_cs_counter, 
          en_crc_or_cs_counter, 
-         one_byte_done, clear_address_counter; 
+         one_byte_done; 
     
     // Istanziamo il controllo. 
     elaborate_device_table_word_fsm_controller ELABORATE_DEVICE_TABLE_WORD_CONTROLLER (.clk(clk), .rst(rst),
