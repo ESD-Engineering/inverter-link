@@ -1,6 +1,6 @@
 // Questo multiplexer è ideato per il caso specifico dell'inverter aurora. 
 
-module mux_8x1_with_parameter(
+module aurora_frame_builder(
     input wire [47:0] device_table_word, // parola dalla tabella dei dispositivi.
     input wire [3:0] byte_sel, // segnale che seleziona il byte giusto (viene da un contatore).  
     output reg [7:0] byte_out // byte in uscita 

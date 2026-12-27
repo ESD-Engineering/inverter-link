@@ -23,9 +23,9 @@ module elaborate_device_table_word_datapath(
     wire [7:0] byte_message; 
     
      // Dobbiamo avere uno di quei "multiplexeer" per protocollo. DEVO RINOMINARE TUTTO!! 
-    mux_6x1_with_parameter MODBUS_MUX (.device_table_word(device_table_word), .byte_sel(byte_sel), .byte_out(byte_modbus));
-    mux_8x1_with_parameter AURORA_MUX (.device_table_word(device_table_word), .byte_sel(byte_sel), .byte_out(byte_aurora));
-    mux_13x1_with_parameter SMA_MUX (.device_table_word(device_table_word), .byte_sel(byte_sel), .byte_out(byte_sma));
+    modbus_frame_builder MODBUS_MUX (.device_table_word(device_table_word), .byte_sel(byte_sel), .byte_out(byte_modbus));
+    aurora_frame_builder AURORA_MUX (.device_table_word(device_table_word), .byte_sel(byte_sel), .byte_out(byte_aurora));
+    sma_frame_builder SMA_MUX (.device_table_word(device_table_word), .byte_sel(byte_sel), .byte_out(byte_sma));
     
     // Adesso istanziamo il contatore get_protocol_engine_address_counter
     get_protocol_engine_byte_address_counter GET_ENGINE_ADDRESS (.clk(clk), .rst(rst), .en(en_address_counter), 
@@ -70,9 +70,6 @@ module elaborate_device_table_word_datapath(
     
     // Segnale di controllo che indica che il crc o il cs sono validi.
     wire valid_cs, valid_crc;  
-    wire valid_crc_or_cs; 
-    
-    assign valid_crc_or_cs = (device_table_word[47:46]==2'b01 || device_table_word[47:46]==2'b10) ? valid_crc : valid_cs;
     
     // Assegnamo i byte di crc. 
     assign frame_end_crc = outCount_crc == 2'b01 ? crc_frame[15:8] : crc_frame[7:0]; 

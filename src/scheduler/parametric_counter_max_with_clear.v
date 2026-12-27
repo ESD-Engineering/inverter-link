@@ -6,7 +6,7 @@ module parametric_counter_max_with_clear #(parameter count_max=128) (
     );
     
     // contatore successivo. 
-    reg [$clog2(count_max)-1:0] count_next;
+    reg [$clog2(count_max):0] count_next;
     
     // Memorizzazione dello stato.
     always @(posedge clk, posedge rst)
