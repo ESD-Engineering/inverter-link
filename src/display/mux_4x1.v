@@ -6,36 +6,17 @@ module mux_4x1 #(
     input  wire [WIDTH-1:0] in2,
     input  wire [WIDTH-1:0] in3,
     input  wire [1:0]       digit_sel,
-    output wire [WIDTH-1:0] data_out
+    output reg  [WIDTH-1:0] data_out
 );
 
-    wire [WIDTH-1:0] stage0_out;
-    wire [WIDTH-1:0] stage1_out;
-
-    genvar i;
-    generate
-        for (i = 0; i < WIDTH; i = i + 1) begin : gen_mux_bit
-            mux u_mux_01 (
-                .sel (digit_sel[0]),
-                .a   (in0[i]),
-                .b   (in1[i]),
-                .out (stage0_out[i])
-            );
-
-            mux u_mux_23 (
-                .sel (digit_sel[0]),
-                .a   (in2[i]),
-                .b   (in3[i]),
-                .out (stage1_out[i])
-            );
-
-            mux u_mux_final (
-                .sel (digit_sel[1]),
-                .a   (stage0_out[i]),
-                .b   (stage1_out[i]),
-                .out (data_out[i])
-            );
-        end
-    endgenerate
+    always @(digit_sel or in0 or in1 or in2 or in3) begin
+        case (digit_sel)
+            2'b00:   data_out = in0;
+            2'b01:   data_out = in1;
+            2'b10:   data_out = in2;
+            2'b11:   data_out = in3;
+            default: data_out = {WIDTH{1'b0}};
+        endcase
+    end
 
 endmodule
