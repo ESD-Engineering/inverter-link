@@ -1,42 +1,41 @@
-`timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 11/18/2026 12:30:21 PM
-// Design Name: 
-// Module Name: mux_4x1
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
+module mux_4x1 #(
+    parameter WIDTH = 4
+)(
+    input  wire [WIDTH-1:0] in0,
+    input  wire [WIDTH-1:0] in1,
+    input  wire [WIDTH-1:0] in2,
+    input  wire [WIDTH-1:0] in3,
+    input  wire [1:0]       digit_sel,
+    output wire [WIDTH-1:0] data_out
+);
 
+    wire [WIDTH-1:0] stage0_out;
+    wire [WIDTH-1:0] stage1_out;
 
-module mux_4x1(
-    input wire [3:0] s0,
-    input wire [3:0] s1,
-    input wire [3:0] s2,
-    input wire [3:0] s3,
-    input wire [1:0] selIN,
-    
-    output wire [3:0] uscMux
-    );
-    
-    wire [3:0] Cout, Cout1;
     genvar i;
-    
-    for(i = 0; i < 4; i = i + 1) begin
-        mux DUT_MUX_ab(.sel(selIN[0]), .a(s0[i]), .b(s1[i]), .out(Cout[i]));
-        mux DUT_MUX_cd(.sel(selIN[0]), .a(s2[i]), .b(s3[i]), .out(Cout1[i]));
-        mux DUT_MUX(.sel(selIN[1]), .a(Cout[i]), .b(Cout1[i]), .out(uscMux[i]));
-    end
-    
+    generate
+        for (i = 0; i < WIDTH; i = i + 1) begin : gen_mux_bit
+            mux u_mux_01 (
+                .sel (digit_sel[0]),
+                .a   (in0[i]),
+                .b   (in1[i]),
+                .out (stage0_out[i])
+            );
+
+            mux u_mux_23 (
+                .sel (digit_sel[0]),
+                .a   (in2[i]),
+                .b   (in3[i]),
+                .out (stage1_out[i])
+            );
+
+            mux u_mux_final (
+                .sel (digit_sel[1]),
+                .a   (stage0_out[i]),
+                .b   (stage1_out[i]),
+                .out (data_out[i])
+            );
+        end
+    endgenerate
+
 endmodule
